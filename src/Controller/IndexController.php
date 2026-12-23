@@ -28,7 +28,7 @@ class IndexController extends AbstractActionController
         $response->getHeaders()
             ->addHeaderLine('Content-Type', 'text/plain; charset=utf-8')
             ->addHeaderLine('X-Content-Type-Options', 'nosniff');
-        $resourceUrl = $this->params()->fromQuery('resource-url');
+        $resourceUrl = $this->params()->fromQuery('resource-url', '');
         $adapter = $this->params()->fromQuery('adapter');
         $acceptHeader = $this->params()->fromQuery('accept-header');
         if ('' === trim($resourceUrl)) {
