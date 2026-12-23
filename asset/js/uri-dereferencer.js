@@ -108,6 +108,24 @@ const UriDereferencer = {
         return false;
     },
     /**
+     * Escape text so that it can be put into HTML.
+     *
+     * Services get their data from other servers. Use this on every piece of
+     * that data before adding it to markup, so that a value like "<b>" is
+     * shown as those characters and not read as a tag.
+     *
+     * @param {*} text The text
+     * @return {string}
+     */
+    escapeHtml(text) {
+        return String(text)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    },
+    /**
      * Check to see if a value is set.
      *
      * A utility function helpful for checking deep values in a JSON object.

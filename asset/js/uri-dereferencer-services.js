@@ -28,7 +28,7 @@ UriDereferencer.addService({
         }
         let dataMarkup = '';
         for (let [key, value] of data) {
-            dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`
+            dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`
         }
         return `<dl>${dataMarkup}</dl>`;
     },
@@ -129,7 +129,7 @@ UriDereferencer.addService({
         }
         let dataMarkup = '';
         for (let [key, value] of data) {
-            dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`
+            dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`
         }
         return `<dl>${dataMarkup}</dl>`;
     },
@@ -174,7 +174,7 @@ UriDereferencer.addService({
         }
         let dataMarkup = '';
         for (let [key, value] of data) {
-            dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`
+            dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`
         }
         return `<dl>${dataMarkup}</dl>`;
     },
@@ -231,7 +231,7 @@ UriDereferencer.addService({
         }
         let dataMarkup = '';
         for (let [key, value] of data) {
-            dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`
+            dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`
         }
         return `<dl>${dataMarkup}</dl>`;
     },
@@ -270,7 +270,7 @@ UriDereferencer.addService({
         let dataMarkup = '';
         for (let [key, value] of data) {
             if (null !== value) {
-                dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`;
+                dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`;
             }
         }
         return `<dl>${dataMarkup}</dl>`;
@@ -371,7 +371,7 @@ UriDereferencer.addService({
         let dataMarkup = '';
         for (let [key, value] of data) {
             if (null !== value) {
-                dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`;
+                dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`;
             }
         }
         return `<dl>${dataMarkup}</dl>`;
@@ -406,7 +406,7 @@ UriDereferencer.addService({
         let dataMarkup = '';
         for (let [key, value] of data) {
             if (null !== value) {
-                dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`;
+                dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`;
             }
         }
         return `<dl>${dataMarkup}</dl>`;
@@ -471,7 +471,7 @@ UriDereferencer.addService({
         let dataMarkup = '';
         for (let [key, value] of data) {
             if (null !== value) {
-                dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`;
+                dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`;
             }
         }
         return `<dl>${dataMarkup}</dl>`;
@@ -506,7 +506,7 @@ UriDereferencer.addService({
 		})
         let dataMarkup = '';
         for (let [key, value] of data) {
-            dataMarkup += `<dt>${key}</dt><dd>${value}</dd>`
+            dataMarkup += `<dt>${UriDereferencer.escapeHtml(key)}</dt><dd>${UriDereferencer.escapeHtml(value)}</dd>`
         }
         return `<dl>${dataMarkup}</dl>`;
     },

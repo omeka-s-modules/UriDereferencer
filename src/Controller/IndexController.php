@@ -23,6 +23,11 @@ class IndexController extends AbstractActionController
     public function proxyAction()
     {
         $response = $this->getResponse();
+        // Send every answer as plain text, so that a browser never reads what
+        // the proxy returns as a page.
+        $response->getHeaders()
+            ->addHeaderLine('Content-Type', 'text/plain; charset=utf-8')
+            ->addHeaderLine('X-Content-Type-Options', 'nosniff');
         $resourceUrl = $this->params()->fromQuery('resource-url');
         $adapter = $this->params()->fromQuery('adapter');
         $acceptHeader = $this->params()->fromQuery('accept-header');
@@ -37,7 +42,8 @@ class IndexController extends AbstractActionController
             $this->client->setHeaders(['Accept' => $acceptHeader]);
         }
         try {
-            $serviceResponse = $this->client->setUri($resourceUrl)->send();
+            $this->client->setUri($resourceUrl);
+            $serviceResponse = $this->client->send();
         } catch (\Exception $e) {
             return $response->setStatusCode(500)
                 ->setContent(sprintf('Error during service request: %s', $e->getMessage()));
