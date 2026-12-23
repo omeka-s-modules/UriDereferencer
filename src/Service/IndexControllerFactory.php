@@ -7,7 +7,7 @@ use Interop\Container\ContainerInterface;
 
 class IndexControllerFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $services, $requestedName, array $options = null)
+    public function __invoke(ContainerInterface $services, $requestedName, ?array $options = null)
     {
         // This client refuses every host that is not in the "proxy_hosts"
         // config, on the first request and on each redirect.
